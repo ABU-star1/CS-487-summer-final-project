@@ -1,0 +1,470 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+                        Welcome back, {{ username }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Your SmartDiningAI personal dashboard.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <a href="/recommendation"
+                       class="btn btn-success">
+                        🤖 AI Recommendation
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h1 class="display-6 text-primary">
+
+                        {{ restaurant_count }}
+
+                    </h1>
+
+                    <p class="mb-0">
+
+                        Restaurants
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h1 class="display-6 text-success">
+
+                        {{ review_count }}
+
+                    </h1>
+
+                    <p class="mb-0">
+
+                        Reviews
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h1 class="display-6 text-danger">
+
+                        {{ favorite_count }}
+
+                    </h1>
+
+                    <p class="mb-0">
+
+                        My Favorites
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <h1 class="display-6 text-warning">
+
+                        {{ total_favorites }}
+
+                    </h1>
+
+                    <p class="mb-0">
+
+                        Community Favorites
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% if top_pick %}
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+
+                🤖 AI Restaurant of the Day
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-lg-8">
+
+                    <h3>
+
+                        {{ top_pick.restaurant.name }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ top_pick.restaurant.description }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Cuisine:</strong>
+
+                        {{ top_pick.restaurant.cuisine }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Location:</strong>
+
+                        {{ top_pick.restaurant.location }}
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="card bg-light">
+
+                        <div class="card-body">
+
+                            <h5>
+
+                                AI Analysis
+
+                            </h5>
+
+                            <hr>
+
+                            <p>
+
+                                <strong>Score</strong>
+
+                                {{ top_pick.score }}/100
+
+                            </p>
+
+                            <p>
+
+                                <strong>Confidence</strong>
+
+                                {{ top_pick.confidence }}
+
+                            </p>
+
+                            <p>
+
+                                <strong>Rating</strong>
+
+                                ⭐ {{ "%.1f"|format(top_pick.restaurant.rating) }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="alert alert-primary mt-3">
+
+                <strong>
+
+                    AI Recommendation
+
+                </strong>
+
+                <hr>
+
+                {{ top_pick.reason }}
+
+            </div>
+
+            <div class="mb-3">
+
+                {% for tag in top_pick.tags %}
+
+                <span class="badge bg-dark me-1">
+
+                    {{ tag }}
+
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+            <a
+
+                href="/restaurant/{{ top_pick.restaurant.id }}"
+
+                class="btn btn-success">
+
+                View Restaurant
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 mb-4">
+
+                <div class="card-header">
+
+                    <strong>
+
+                        Top Restaurants
+
+                    </strong>
+
+                </div>
+
+                <div class="list-group list-group-flush">
+
+                    {% for restaurant in top_restaurants %}
+
+                    <div class="list-group-item">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <strong>
+
+                                    {{ restaurant.name }}
+
+                                </strong>
+
+                                <br>
+
+                                <small>
+
+                                    {{ restaurant.cuisine }}
+
+                                </small>
+
+                            </div>
+
+                            <span class="badge bg-success">
+
+                                ⭐ {{ "%.1f"|format(restaurant.rating) }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 mb-4">
+
+                <div class="card-header">
+
+                    <strong>
+
+                        Latest Reviews
+
+                    </strong>
+
+                </div>
+
+                <div class="list-group list-group-flush">
+
+                    {% for review in latest_reviews %}
+
+                    <div class="list-group-item">
+
+                        <strong>
+
+                            {{ review.user.username }}
+
+                        </strong>
+
+                        <span class="float-end">
+
+                            ⭐ {{ review.rating }}/5
+
+                        </span>
+
+                        <br>
+
+                        <small>
+
+                            {{ review.restaurant.name }}
+
+                        </small>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header">
+
+            <strong>
+
+                🤖 SmartDiningAI Summary
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            {{ ai_summary }}
+
+        </div>
+
+    </div>
+
+    <div class="card shadow border-0">
+
+        <div class="card-header">
+
+            <strong>
+
+                Quick Navigation
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="/search" class="btn btn-primary">
+
+                    Search Restaurants
+
+                </a>
+
+                <a href="/recommendation" class="btn btn-success">
+
+                    AI Recommendation
+
+                </a>
+
+                <a href="/favorites" class="btn btn-danger">
+
+                    Favorites
+
+                </a>
+
+                <a href="/profile" class="btn btn-secondary">
+
+                    Profile
+
+                </a>
+
+                <a href="/logout" class="btn btn-dark">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

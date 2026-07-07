@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}
+Review Center
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-body">
+
+            <h2 class="fw-bold">
+
+                ⭐ SmartDiningAI Review Center
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Community reviews help SmartDiningAI generate more accurate restaurant recommendations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-primary">
+
+                        {{ review_count }}
+
+                    </h2>
+
+                    <p>
+
+                        Total Reviews
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-success">
+
+                        {{ average_rating }}
+
+                    </h2>
+
+                    <p>
+
+                        Average Rating
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-danger">
+
+                        {{ restaurant_count }}
+
+                    </h2>
+
+                    <p>
+
+                        Restaurants
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-warning">
+
+                        {{ favorite_count }}
+
+                    </h2>
+
+                    <p>
+
+                        Favorites
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <strong>
+
+                🤖 SmartDiningAI Review Analysis
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            Reviews continuously improve the recommendation engine by learning user preferences, identifying popular restaurants, and refining AI-generated recommendations.
+
+        </div>
+
+    </div>
+
+    <div class="card shadow border-0">
+
+        <div class="card-header">
+
+            <strong>
+
+                Community Reviews
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if reviews %}
+
+                {% for review in reviews %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <strong>
+
+                                {{ review.user.username }}
+
+                            </strong>
+
+                            reviewed
+
+                            <strong>
+
+                                {{ review.restaurant.name }}
+
+                            </strong>
+
+                        </div>
+
+                        <span class="badge bg-warning text-dark">
+
+                            ⭐ {{ review.rating }}/5
+
+                        </span>
+
+                    </div>
+
+                    <small class="text-muted">
+
+                        {{ review.created_at.strftime("%Y-%m-%d %H:%M") }}
+
+                    </small>
+
+                    <hr>
+
+                    {{ review.comment }}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="text-center p-5">
+
+                    <h4>
+
+                        No Reviews Available
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        Be the first user to share your dining experience.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

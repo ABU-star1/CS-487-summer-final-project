@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ restaurant.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-start flex-wrap">
+
+            <div>
+
+                <h2 class="fw-bold mb-2">
+                    {{ restaurant.name }}
+                </h2>
+
+                <span class="badge bg-primary me-2">
+                    {{ restaurant.cuisine }}
+                </span>
+
+                <span class="badge bg-success">
+                    ⭐ {{ "%.1f"|format(restaurant.rating) }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <h5 class="fw-semibold">
+                    Description
+                </h5>
+
+                <p class="text-muted">
+                    {{ restaurant.description or "No description available." }}
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-light">
+
+                    <div class="card-body">
+
+                        <h5 class="mb-3">
+                            Restaurant Statistics
+                        </h5>
+
+                        <p>
+                            <strong>Location</strong><br>
+                            {{ restaurant.location }}
+                        </p>
+
+                        <p>
+                            <strong>Average Rating</strong><br>
+                            ⭐ {{ average_rating }}
+                        </p>
+
+                        <p>
+                            <strong>Total Reviews</strong><br>
+                            {{ review_count }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Favorites</strong><br>
+                            ❤️ {{ favorite_count }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a href="#"
+               class="btn btn-outline-danger">
+                ❤️ Add to Favorites
+            </a>
+
+            <a href="/review"
+               class="btn btn-outline-primary">
+                ✍ Write Review
+            </a>
+
+            <a href="/recommendation"
+               class="btn btn-success">
+                🤖 AI Recommendation
+            </a>
+
+            <a href="/search"
+               class="btn btn-secondary">
+                ← Back to Search
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-5">
+
+    <h3 class="mb-4">
+        Customer Reviews
+    </h3>
+
+    {% if reviews %}
+
+        {% for review in reviews %}
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        {{ review.user.username }}
+                    </strong>
+
+                    <span class="text-warning">
+                        ⭐ {{ review.rating }}/5
+                    </span>
+
+                </div>
+
+                <small class="text-muted">
+                    {{ review.created_at.strftime("%Y-%m-%d %H:%M") }}
+                </small>
+
+                <hr>
+
+                <p class="mb-0">
+                    {{ review.comment }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-light border text-center">
+
+            <h5 class="mb-2">
+                No Reviews Yet
+            </h5>
+
+            <p class="text-muted mb-0">
+                Be the first user to share your dining experience.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
